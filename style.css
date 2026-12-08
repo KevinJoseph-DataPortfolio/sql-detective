@@ -147,3 +147,18 @@ textarea::placeholder{color:var(--fg-faint)}
   .meta{gap:16px}
 }
 
+
+/* Téléphone */
+.keys{display:none}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+@media (pointer:coarse){
+  .hint-key{display:none}
+  .keys{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}
+  .keys button{flex:none;min-width:44px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--fg);font:500 13px var(--mono)}
+  /* sous 16px, iOS zoome sur le champ à chaque saisie */
+  textarea,dialog input:not([type]),dialog select{font-size:16px}
+  .btn,.avatar-picker .btn,.level-button,.photo-button,.evidence summary{min-height:44px;font-size:12px}
+  .evidence summary{display:flex;align-items:center}
+  button.avatar{width:44px;height:44px}
+  button,summary{touch-action:manipulation}
+}

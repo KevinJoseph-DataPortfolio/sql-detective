@@ -2,7 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>SQL Detective — apprendre SQL par des enquêtes de 60 secondes</title>
 <meta name="description" content="Un jeu gratuit pour apprendre SQL : une affaire par jour, 60 secondes, tu écris une vraie requête pour résoudre l'enquête. SELECT, WHERE, JOIN, GROUP BY.">
 <meta property="og:title" content="SQL Detective">
@@ -14,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3409d1c-photo">
+<link rel="stylesheet" href="style.css?v=mobile1">
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://plausible.io/js/pa-2JiKkYNi_cDBVKED_9_mU.js"></script>
 <script>
@@ -96,7 +100,10 @@
       <span class="lbl">Requête</span>
       <span class="hint-key">Ctrl + Entrée pour exécuter</span>
     </div>
-    <textarea id="editor" spellcheck="false" placeholder="SELECT …"></textarea>
+    <textarea id="editor" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="SELECT …" aria-label="Requête SQL"></textarea>
+    <div class="keys" id="keys" role="group" aria-label="Raccourcis SQL">
+      <button type="button">SELECT</button><button type="button">*</button><button type="button">FROM</button><button type="button">WHERE</button><button type="button">=</button><button type="button">'</button><button type="button">,</button><button type="button">AND</button><button type="button">ORDER BY</button><button type="button">GROUP BY</button><button type="button">JOIN</button><button type="button">ON</button><button type="button">COUNT(*)</button>
+    </div>
     <div class="actions">
       <button class="btn" id="runBtn">Exécuter</button>
       <button class="btn ghost" id="hintBtn">Indice</button>
@@ -213,7 +220,7 @@
 </script>
 <script src="data.js"></script>
 <script src="puzzles.js"></script>
-<script src="app.js?v=3409d1c-photo"></script>
+<script src="app.js?v=mobile1"></script>
 </body>
 </html>
 

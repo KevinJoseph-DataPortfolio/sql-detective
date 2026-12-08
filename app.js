@@ -271,7 +271,8 @@ function renderArchive(){
 
 function run(fromSolution){
   if(!db) return;
-  var sql = $('editor').value.trim();
+  // Les claviers mobiles remplacent ' et " par des guillemets typographiques que SQLite refuse.
+  var sql = $('editor').value.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').trim();
   if(!sql){ msg('ko','Écris une requête avant d\'exécuter.'); return; }
 
   var res;
@@ -386,6 +387,17 @@ function boot(){
       if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){ e.preventDefault(); run(false); }
     });
 
+    // preventDefault au pointerdown : le clavier du téléphone reste ouvert.
+    $('keys').onpointerdown = function(e){ e.preventDefault(); };
+    $('keys').onclick = function(e){
+      if(e.target.tagName !== 'BUTTON') return;
+      var ed = $('editor'), k = e.target.textContent;
+      var word = /^[A-Z]/.test(k);
+      var before = ed.value.slice(0, ed.selectionStart);
+      if(word && before && !/[\s(]$/.test(before)) k = ' ' + k;
+      ed.setRangeText(word || k.trim() === '=' ? k + ' ' : k, ed.selectionStart, ed.selectionEnd, 'end');
+    };
+
     track('game_start');
   }).catch(function(e){
     $('caseTitle').textContent = 'Moteur SQLite indisponible';
@@ -395,5 +407,6 @@ function boot(){
 
 initProfile();
 boot();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 })();
 
